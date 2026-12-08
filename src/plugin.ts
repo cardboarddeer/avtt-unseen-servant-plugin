@@ -37,6 +37,8 @@ import {
   VisionTypeAction
 } from "./actions/lights";
 
+import { CompendiumTabAction } from "./actions/compendium-tab";
+
 streamDeck.logger.setLevel("trace");
 
 streamDeck.actions.registerAction(new RollFormulaAction());
@@ -60,6 +62,7 @@ streamDeck.actions.registerAction(new LightPresetAction());
 streamDeck.actions.registerAction(new VisionTypeAction());
 streamDeck.actions.registerAction(new PcStatEffectAction());
 streamDeck.actions.registerAction(new ClearPcEffectsAction());
+streamDeck.actions.registerAction(new CompendiumTabAction());
 streamDeck.actions.registerAction(new PcRollBuffAction());
 streamDeck.actions.registerAction(new PcRollSettingAction());
 

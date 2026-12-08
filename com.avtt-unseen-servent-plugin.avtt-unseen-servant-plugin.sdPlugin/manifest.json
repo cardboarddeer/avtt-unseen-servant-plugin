@@ -376,6 +376,23 @@
         }
       ],
       "PropertyInspectorPath": "pi/player-info-popup/index.html"
+    },
+    {
+      "Name": "Compendium Tab",
+      "UUID": "com.avtt-unseen-servent-plugin.avtt-unseen-servant-plugin.compendium-tab",
+      "Icon": "imgs/actions/compendium-tab/icon",
+      "Tooltip": "Open a tab of the Dungeon Master Compendium (switches the open page, or opens it).",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/compendium-tab/key",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/compendium-tab/index.html"
     }
   ],
   "Category": "AVTT Unseen Servant Plugin",

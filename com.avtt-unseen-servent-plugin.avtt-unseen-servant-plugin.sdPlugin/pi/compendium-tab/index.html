@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Compendium Tab</title>
+  <script src="index.js"></script>
+  <style>
+    body { padding: 12px; background: #2d2d2d; color: white; font-family: sans-serif; }
+    label { display: block; margin-top: 12px; font-size: 12px; opacity: 0.85; }
+    input, select { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px; }
+    .hint { margin-top: 6px; font-size: 11px; line-height: 1.4; opacity: 0.65; }
+  </style>
+</head>
+<body>
+  <!-- Same ids, in the same order, as src/lib/compendium-tabs.ts -->
+  <label for="tab">Tab</label>
+  <select id="tab">
+      <optgroup label="Pages">
+        <option value="dm-screen">DM Screen</option>
+        <option value="items">Items</option>
+        <option value="bestiary">Bestiary</option>
+        <option value="spells">Spells</option>
+        <option value="classes">Classes</option>
+        <option value="backgrounds">Backgrounds</option>
+        <option value="species">Species</option>
+        <option value="feats">Feats</option>
+        <option value="deities">Deities</option>
+        <option value="cosmology">Planes of Existence</option>
+        <option value="glossary">Rules</option>
+        <option value="conditions">Conditions &amp; Statuses</option>
+        <option value="weapons">Weapons</option>
+        <option value="armor">Armor</option>
+        <option value="loot">Party Loot</option>
+        <option value="random-items">Random Magic Items</option>
+        <option value="sane-prices">Magic Item Prices</option>
+        <option value="heliana">Heliana's Calculator</option>
+      </optgroup>
+      <optgroup label="Random Magic Items">
+        <option value="random-items-dmg">DMG</option>
+        <option value="random-items-all">All Items</option>
+        <option value="random-items-scrolls">Spell Scroll</option>
+        <option value="random-items-potions">Potions</option>
+      </optgroup>
+      <optgroup label="Heliana&#39;s Calculator">
+        <option value="heliana-harvesting">Harvesting</option>
+        <option value="heliana-cooking">Cooking</option>
+        <option value="heliana-enchanting">Enchanting</option>
+      </optgroup>
+  </select>
+
+  <div id="rule-field" hidden>
+    <label for="rule">Rule</label>
+    <input id="rule" type="text" list="rule-names" placeholder="Leave empty to just open the glossary" autocomplete="off">
+    <datalist id="rule-names"></datalist>
+    <div class="hint" id="rule-hint">Type to search the rules, e.g. Grappling or Opportunity Attack.</div>
+  </div>
+
+  <label for="label">Key Label</label>
+  <input id="label" type="text" placeholder="The tab's name">
+  <div class="hint">Optional. Use | for a new line, e.g. Party|Loot.</div>
+
+  <label for="url">Compendium Address</label>
+  <input id="url" type="text" placeholder="https://party-loot-tracker.vercel.app/">
+  <div class="hint">If a Compendium page is open, the key switches it to this tab. If not, it opens the Compendium at this address, in its Chrome app window if you installed it as an app.</div>
+</body>
+</html>

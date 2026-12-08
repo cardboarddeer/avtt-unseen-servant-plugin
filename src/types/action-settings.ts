@@ -196,3 +196,14 @@ export type PcRollSettingSettings = {
   promptForValue?: boolean;
   label?: string;
 };
+
+export type CompendiumTabSettings = {
+  /** A COMPENDIUM_TABS id (src/lib/compendium-tabs.ts). */
+  tab?: string;
+  /** Rules Glossary only: the rule to open ("Grappling"); empty = just the tab. */
+  rule?: string;
+  /** Replaces the tab's name on the key; "|" starts a new line. */
+  label?: string;
+  /** Where the Compendium runs (default https://party-loot-tracker.vercel.app/). */
+  url?: string;
+};

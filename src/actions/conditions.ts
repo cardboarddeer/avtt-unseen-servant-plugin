@@ -86,6 +86,7 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         condition: status,
         markerColor: settings.markerColor || "#ff0000",
         markerText: settings.markerText?.trim() || status,
+        duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
         removeOnTurnStart: settings.removeOnTurnStart === true
       });
     }

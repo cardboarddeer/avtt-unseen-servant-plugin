@@ -79,6 +79,9 @@ export type ConditionSettings = {
   markerColor?: string;
   markerText?: string;
   label?: string;
+  /** Rounds for AboveVTT's condition timer (blank = no timer). */
+  duration?: string;
+  /** With a duration: take the condition off when its timer runs out (instead of AboveVTT's red "expired" badge). */
   removeOnTurnStart?: boolean;
 };
 

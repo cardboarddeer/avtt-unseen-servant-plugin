@@ -131,12 +131,21 @@
   </div>
 
   <div class="field">
+    <label for="duration">Duration (rounds)</label>
+    <input id="duration" type="number" min="1" max="999" step="1" placeholder="No timer" />
+  </div>
+
+  <div class="field">
     <label for="removeOnTurnStart">Auto Remove</label>
     <input id="removeOnTurnStart" type="checkbox" />
   </div>
 
   <div class="hint">
-    If checked, this status should remove itself when that token's turn starts in initiative.
+    Duration starts AboveVTT's condition timer: a badge on the condition counts down by 1 at the end of that creature's turn in initiative. Leave it blank for no timer.
+  </div>
+
+  <div class="hint">
+    Auto Remove (with a duration): the condition comes off when its timer runs out, instead of staying with AboveVTT's red "expired" badge.
   </div>
 
   <div class="hint">

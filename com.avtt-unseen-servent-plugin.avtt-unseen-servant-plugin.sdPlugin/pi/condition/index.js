@@ -22,6 +22,10 @@ function getLabelEl() {
   return document.getElementById("label");
 }
 
+function getDurationEl() {
+  return document.getElementById("duration");
+}
+
 function getRemoveOnTurnStartEl() {
   return document.getElementById("removeOnTurnStart");
 }
@@ -35,7 +39,10 @@ function updateVisibility() {
 
   const clearMarkers = mode === "clearMarkers";
 
-  document.getElementById("removeOnTurnStart").disabled = clearMarkers;
+  // Auto Remove only means something with a timer.
+  const hasDuration = parseInt(getDurationEl().value, 10) > 0;
+  getDurationEl().disabled = clearMarkers;
+  document.getElementById("removeOnTurnStart").disabled = clearMarkers || !hasDuration;
 }
 
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
@@ -57,6 +64,7 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
     getMarkerColorEl().value = settings.markerColor || "#ff0000";
     getMarkerTextEl().value = settings.markerText || "";
     getLabelEl().value = settings.label || "";
+    getDurationEl().value = settings.duration || "";
     getRemoveOnTurnStartEl().checked = settings.removeOnTurnStart === true;
 
     updateVisibility();
@@ -75,6 +83,7 @@ function saveSettings() {
       markerColor: getMarkerColorEl().value,
       markerText: getMarkerTextEl().value,
       label: getLabelEl().value,
+      duration: getDurationEl().value,
       removeOnTurnStart: getRemoveOnTurnStartEl().checked
     }
   }));
@@ -87,4 +96,5 @@ getConditionEl().addEventListener("change", saveSettings);
 getMarkerColorEl().addEventListener("change", saveSettings);
 getMarkerTextEl().addEventListener("input", saveSettings);
 getLabelEl().addEventListener("input", saveSettings);
+getDurationEl().addEventListener("input", saveSettings);
 getRemoveOnTurnStartEl().addEventListener("change", saveSettings);

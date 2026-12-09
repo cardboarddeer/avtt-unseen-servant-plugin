@@ -27,7 +27,8 @@
     }
 
     select,
-    input {
+    input,
+    textarea {
       width: 100%;
       box-sizing: border-box;
       background: #3a3a3a;
@@ -36,6 +37,12 @@
       border-radius: 4px;
       padding: 6px 8px;
       font-size: 13px;
+    }
+
+    textarea {
+      resize: vertical;
+      font-family: inherit;
+      line-height: 1.35;
     }
 
     input::placeholder {
@@ -125,9 +132,45 @@
     <input id="markerText" type="text" placeholder="Hunter's Mark, Hex, Dodging..." />
   </div>
 
+  <div id="infoTextRow" class="field">
+    <label for="infoText">Info Text</label>
+    <textarea id="infoText" rows="4" placeholder="Optional: what the info box says when you hover this condition on a token. Markdown OK: **bold**, *italic*, - lists"></textarea>
+  </div>
+
+  <div id="infoTagRow" class="field">
+    <label for="infoTagChoice">Info Box Tag</label>
+    <select id="infoTagChoice">
+      <option value="">Default</option>
+      <option value="Condition">Condition</option>
+      <option value="Status">Status</option>
+      <option value="Spell">Spell</option>
+      <option value="Class Feature">Class Feature</option>
+      <option value="Feat">Feat</option>
+      <option value="Species Trait">Species Trait</option>
+      <option value="Magic Item">Magic Item</option>
+      <option value="Effect">Effect</option>
+      <option value="Buff">Buff</option>
+      <option value="Debuff">Debuff</option>
+      <option value="Curse">Curse</option>
+      <option value="Rule">Rule</option>
+      <option value="Marker">Marker</option>
+      <option value="__custom">Custom…</option>
+    </select>
+  </div>
+
+  <div id="infoTagCustomRow" class="field hidden">
+    <label for="infoTagCustom">Custom Tag</label>
+    <input id="infoTagCustom" type="text" placeholder="e.g. Boon, Oath, Wild Magic" />
+  </div>
+
   <div class="field">
     <label for="label">Button Label</label>
     <input id="label" type="text" placeholder="Optional" />
+  </div>
+
+  <div class="field">
+    <label for="promptDuration">Ask for Duration</label>
+    <input id="promptDuration" type="checkbox" />
   </div>
 
   <div class="field">
@@ -142,6 +185,18 @@
 
   <div class="hint">
     Duration starts AboveVTT's condition timer: a badge on the condition counts down by 1 at the end of that creature's turn in initiative. Leave it blank for no timer.
+  </div>
+
+  <div class="hint">
+    Info Text: shown in the condition's info box in AboveVTT (hover its icon on a token), replacing any other text. It's saved in your browser when you press the button. Markdown works: **bold**, *italic*, ~~strike~~, `code`, [link](https://...), # heading, - bullets, 1. numbered, &gt; quote. A blank line starts a new paragraph. Custom Markers share one text per color, titled with the Button Label (or the Marker Text).
+  </div>
+
+  <div class="hint">
+    Info Box Tag: replaces the "Condition" label in the info box's header. Works with or without Info Text.
+  </div>
+
+  <div class="hint">
+    Ask for Duration: when the button adds the condition, AboveVTT asks for the rounds (filled in with Duration, if set), with Add and Add (Remove with Timer) buttons.
   </div>
 
   <div class="hint">

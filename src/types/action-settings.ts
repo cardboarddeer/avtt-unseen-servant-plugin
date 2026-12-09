@@ -79,7 +79,13 @@ export type ConditionSettings = {
   markerColor?: string;
   markerText?: string;
   label?: string;
-  /** Rounds for AboveVTT's condition timer (blank = no timer). */
+  /** Your own text for the condition's info box in AboveVTT (hover its icon on a token); a marker's goes by its color. */
+  infoText?: string;
+  /** Replaces the "Condition" tag in the info box's header ("Spell", "Class Feature", or your own). */
+  infoTag?: string;
+  /** Ask in AboveVTT for the rounds (Add / Add (Remove with Timer)) each time it adds the condition. */
+  promptDuration?: boolean;
+  /** Rounds for AboveVTT's condition timer (blank = no timer); with promptDuration, the prompt's starting value. */
   duration?: string;
   /** With a duration: take the condition off when its timer runs out (instead of AboveVTT's red "expired" badge). */
   removeOnTurnStart?: boolean;

@@ -87,7 +87,13 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         markerColor: settings.markerColor || "#ff0000",
         markerText: settings.markerText?.trim() || status,
         duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
-        removeOnTurnStart: settings.removeOnTurnStart === true
+        removeOnTurnStart: settings.removeOnTurnStart === true,
+        promptDuration: settings.promptDuration === true,
+        infoText: settings.infoText?.trim() || undefined,
+        infoTag: settings.infoTag?.trim() || undefined,
+        // A marker's info box is titled with its color in AboveVTT; this
+        // (the Button Label, else the marker's text) replaces it.
+        infoTitle: settings.label?.replace(/\|/g, " ").replace(/\s+/g, " ").trim() || undefined
       });
     }
 

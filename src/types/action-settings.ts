@@ -12,6 +12,8 @@ export type PlayerInfoPopupSettings = {
 
 export type JournalNoteSettings = {
   noteId?: string;
+  // The entry's title when it was picked from the dropdown.
+  noteTitle?: string;
   label?: string;
 };
 

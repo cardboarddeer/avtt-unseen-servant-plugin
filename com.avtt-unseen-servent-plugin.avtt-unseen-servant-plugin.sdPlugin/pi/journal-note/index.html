@@ -5,8 +5,6 @@
 
   <title>Open Journal / Handout</title>
 
-  <script src="index.js"></script>
-
   <style>
     body {
       padding: 12px;
@@ -22,11 +20,27 @@
       opacity: 0.85;
     }
 
-    input {
+    input,
+    select,
+    button {
       width: 100%;
       box-sizing: border-box;
       margin-top: 4px;
       padding: 7px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    details {
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      opacity: 0.75;
     }
 
     .hint {
@@ -39,22 +53,31 @@
 </head>
 
 <body>
-  <label for="noteId">
-    Journal/Handout ID
+  <label for="noteSearch">
+    Search
   </label>
 
   <input
-    id="noteId"
+    id="noteSearch"
     type="text"
-    placeholder="e.g. 4c16ad5d-dc24-4977-b3a7-1bc0e5bb0576"
+    placeholder="Search journal entries"
   >
 
-  <div class="hint">
-    To find this ID: open the browser console, click the journal/handout
-    entry in AboveVTT like normal, then look for a line starting with
-    "find_or_create_generic_draggable_window id: noteWindow_..." — the
-    ID is the part right after "noteWindow_". There's no dropdown yet,
-    so it has to be typed in by hand.
+  <label for="noteSelect">
+    Journal / Handout
+  </label>
+
+  <select id="noteSelect">
+    <option value="">Click Refresh Journal</option>
+  </select>
+
+  <button id="refreshNotes" type="button">
+    Refresh Journal
+  </button>
+
+  <div class="hint" id="refreshStatus">
+    Lists the entries in AboveVTT's Journal, by folder. AboveVTT must be
+    open in Chrome.
   </div>
 
   <label for="label">
@@ -67,5 +90,28 @@
     value="Journal"
     placeholder="Journal"
   >
+
+  <details>
+    <summary>Type an ID instead</summary>
+
+    <label for="noteId">
+      Journal/Handout ID
+    </label>
+
+    <input
+      id="noteId"
+      type="text"
+      placeholder="e.g. 4c16ad5d-dc24-4977-b3a7-1bc0e5bb0576"
+    >
+
+    <div class="hint">
+      Picking an entry above fills this in. To find an ID by hand: open
+      the browser console, open the entry in AboveVTT, and look for
+      "find_or_create_generic_draggable_window id: noteWindow_..." — the
+      ID is the part after "noteWindow_".
+    </div>
+  </details>
+
+  <script src="index.js"></script>
 </body>
 </html>

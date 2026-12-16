@@ -179,12 +179,24 @@
   </div>
 
   <div class="field">
+    <label for="countAt">Count down at</label>
+    <select id="countAt">
+      <option value="end">End of turn</option>
+      <option value="start">Start of turn</option>
+    </select>
+  </div>
+
+  <div class="field">
     <label for="removeOnTurnStart">Auto Remove</label>
     <input id="removeOnTurnStart" type="checkbox" />
   </div>
 
   <div class="hint">
-    Duration starts AboveVTT's condition timer: a badge on the condition counts down by 1 at the end of that creature's turn in initiative. Leave it blank for no timer.
+    Duration starts AboveVTT's condition timer: a badge on the condition counts down by 1 on that creature's turn in initiative. Leave it blank for no timer.
+  </div>
+
+  <div class="hint">
+    Count down at: whether the badge drops when the turn of the creature with the condition ends or starts. For "until the start of your next turn" (Dodge), use Start of turn with 1 round.
   </div>
 
   <div class="hint">
@@ -196,7 +208,7 @@
   </div>
 
   <div class="hint">
-    Ask for Duration: when the button adds the condition, AboveVTT asks for the rounds (filled in with Duration, if set), with Add and Add (Remove with Timer) buttons.
+    Ask for Duration: when the button adds the condition, AboveVTT asks for the rounds (filled in with Duration, if set) and when they count down, with Add and Add (Remove with Timer) buttons.
   </div>
 
   <div class="hint">

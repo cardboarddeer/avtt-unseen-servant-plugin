@@ -91,6 +91,8 @@ export type ConditionSettings = {
   duration?: string;
   /** With a duration: take the condition off when its timer runs out (instead of AboveVTT's red "expired" badge). */
   removeOnTurnStart?: boolean;
+  /** When the timer drops by 1: the end (default) or start of the creature's turn; with promptDuration, the prompt's starting choice. */
+  countAt?: "end" | "start";
 };
 
 

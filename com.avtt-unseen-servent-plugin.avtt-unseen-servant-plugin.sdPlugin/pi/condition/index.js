@@ -52,6 +52,10 @@ function getRemoveOnTurnStartEl() {
   return document.getElementById("removeOnTurnStart");
 }
 
+function getCountAtEl() {
+  return document.getElementById("countAt");
+}
+
 function updateVisibility() {
   const mode = getModeEl().value;
 
@@ -72,6 +76,8 @@ function updateVisibility() {
   getDurationEl().disabled = clearMarkers;
   getDurationEl().placeholder = asks ? "Prompt starts blank" : "No timer";
   document.getElementById("removeOnTurnStart").disabled = clearMarkers || asks || !hasDuration;
+  // With Ask for Duration, this is the prompt's starting choice.
+  getCountAtEl().disabled = clearMarkers || (!asks && !hasDuration);
 }
 
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
@@ -101,6 +107,7 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
     getInfoTagChoiceEl().value = preset ? tag : "__custom";
     getInfoTagCustomEl().value = preset ? "" : tag;
     getRemoveOnTurnStartEl().checked = settings.removeOnTurnStart === true;
+    getCountAtEl().value = settings.countAt === "start" ? "start" : "end";
 
     updateVisibility();
   };
@@ -122,7 +129,8 @@ function saveSettings() {
       promptDuration: getPromptDurationEl().checked,
       infoText: getInfoTextEl().value,
       infoTag: currentInfoTag(),
-      removeOnTurnStart: getRemoveOnTurnStartEl().checked
+      removeOnTurnStart: getRemoveOnTurnStartEl().checked,
+      countAt: getCountAtEl().value
     }
   }));
 
@@ -140,3 +148,4 @@ getInfoTextEl().addEventListener("input", saveSettings);
 getInfoTagChoiceEl().addEventListener("change", saveSettings);
 getInfoTagCustomEl().addEventListener("input", saveSettings);
 getRemoveOnTurnStartEl().addEventListener("change", saveSettings);
+getCountAtEl().addEventListener("change", saveSettings);

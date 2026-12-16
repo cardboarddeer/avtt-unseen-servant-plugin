@@ -88,6 +88,7 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         markerText: settings.markerText?.trim() || status,
         duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
         removeOnTurnStart: settings.removeOnTurnStart === true,
+        countAt: settings.countAt === "start" ? "start" : "end",
         promptDuration: settings.promptDuration === true,
         infoText: settings.infoText?.trim() || undefined,
         infoTag: settings.infoTag?.trim() || undefined,

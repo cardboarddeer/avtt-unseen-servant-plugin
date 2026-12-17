@@ -64,21 +64,25 @@ function updateVisibility() {
   document.getElementById("customMarkerTextRow").classList.toggle("hidden", mode !== "customMarker");
 
   const clearMarkers = mode === "clearMarkers";
+  // Ask on Screen: the prompt picks the conditions; one Info Text can't
+  // cover them all, and the prompt always asks for the timer.
+  const promptConditions = mode === "promptConditions";
+  const noInfo = clearMarkers || promptConditions;
   document.getElementById("clearPromptRow").classList.toggle("hidden", !clearMarkers);
-  document.getElementById("infoTextRow").classList.toggle("hidden", clearMarkers);
-  document.getElementById("infoTagRow").classList.toggle("hidden", clearMarkers);
-  document.getElementById("infoTagCustomRow").classList.toggle("hidden", clearMarkers || getInfoTagChoiceEl().value !== "__custom");
+  document.getElementById("infoTextRow").classList.toggle("hidden", noInfo);
+  document.getElementById("infoTagRow").classList.toggle("hidden", noInfo);
+  document.getElementById("infoTagCustomRow").classList.toggle("hidden", noInfo || getInfoTagChoiceEl().value !== "__custom");
 
   // Auto Remove only means something with a timer.
   const hasDuration = parseInt(getDurationEl().value, 10) > 0;
   // With Ask for Duration, the prompt's buttons choose Auto Remove.
-  const asks = getPromptDurationEl().checked;
-  getPromptDurationEl().disabled = clearMarkers;
+  const asks = getPromptDurationEl().checked && !promptConditions;
+  getPromptDurationEl().disabled = clearMarkers || promptConditions;
   getDurationEl().disabled = clearMarkers;
   getDurationEl().placeholder = asks ? "Prompt starts blank" : "No timer";
   document.getElementById("removeOnTurnStart").disabled = clearMarkers || asks || !hasDuration;
   // With Ask for Duration, this is the prompt's starting choice.
-  getCountAtEl().disabled = clearMarkers || (!asks && !hasDuration);
+  getCountAtEl().disabled = clearMarkers || (!asks && !promptConditions && !hasDuration);
 }
 
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {

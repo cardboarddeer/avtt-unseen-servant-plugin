@@ -9,6 +9,10 @@ function getSelectedStatus(settings: ConditionSettings): string {
     return "Clear Markers";
   }
 
+  if (settings.mode === "promptConditions") {
+    return "Conditions?";
+  }
+
   if (settings.mode === "customMarker") {
     return settings.markerText?.trim() || "Custom Marker";
   }
@@ -56,7 +60,7 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
 
     const icon = settings.mode === "customMarker"
       ? getMarkerButtonImage(settings.markerColor || "#ff0000")
-      : settings.mode === "clearMarkers"
+      : settings.mode === "clearMarkers" || settings.mode === "promptConditions"
         ? ""
         : getConditionIconPath(status);
 
@@ -79,6 +83,16 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
       await sendAVTTCommand({
         command: AVTT_COMMANDS.CLEAR_MARKERS,
         prompt: settings.clearPrompt === true
+      });
+    } else if (settings.mode === "promptConditions") {
+      // AboveVTT shows a checklist of conditions to add and remove; the
+      // button's timer settings fill in its timer for the ones added.
+      await sendAVTTCommand({
+        command: AVTT_COMMANDS.TOGGLE_CONDITION,
+        mode: "promptConditions",
+        duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
+        removeOnTurnStart: settings.removeOnTurnStart === true,
+        countAt: settings.countAt === "start" ? "start" : "end"
       });
     } else {
       await sendAVTTCommand({

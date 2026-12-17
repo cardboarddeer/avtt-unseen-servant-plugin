@@ -14,6 +14,10 @@ function getSelectedStatus(settings: ConditionSettings): string {
     return "Conditions?";
   }
 
+  if (settings.mode === "promptMarkers") {
+    return "Markers?";
+  }
+
   if (settings.mode === "customMarker") {
     return settings.markerText?.trim() || "Custom Marker";
   }
@@ -61,7 +65,7 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
 
     const icon = settings.mode === "customMarker"
       ? getMarkerButtonImage(settings.markerColor || "#ff0000")
-      : settings.mode === "clearMarkers" || settings.mode === "promptConditions"
+      : settings.mode === "clearMarkers" || settings.mode === "promptConditions" || settings.mode === "promptMarkers"
         ? ""
         : getConditionIconPath(status);
 
@@ -85,14 +89,14 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         command: AVTT_COMMANDS.CLEAR_MARKERS,
         prompt: settings.clearPrompt === true
       });
-    } else if (settings.mode === "promptConditions") {
-      // AboveVTT shows a checklist of conditions, and of the Custom Markers
-      // on all your buttons, to add and remove; the button's timer settings
-      // fill in its timer for the ones added.
+    } else if (settings.mode === "promptConditions" || settings.mode === "promptMarkers") {
+      // AboveVTT shows a checklist to add and remove: the conditions and
+      // statuses, or the Custom Markers on all your marker buttons. The
+      // button's timer settings fill in its timer for the ones added.
       await sendAVTTCommand({
         command: AVTT_COMMANDS.TOGGLE_CONDITION,
-        mode: "promptConditions",
-        markers: await readMarkerButtons(),
+        mode: settings.mode,
+        ...(settings.mode === "promptMarkers" ? { markers: await readMarkerButtons() } : {}),
         duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
         removeOnTurnStart: settings.removeOnTurnStart === true,
         countAt: settings.countAt === "start" ? "start" : "end"

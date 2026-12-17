@@ -66,7 +66,7 @@ function updateVisibility() {
   const clearMarkers = mode === "clearMarkers";
   // Ask on Screen: the prompt picks the conditions; one Info Text can't
   // cover them all, and the prompt always asks for the timer.
-  const promptConditions = mode === "promptConditions";
+  const promptConditions = mode === "promptConditions" || mode === "promptMarkers";
   const noInfo = clearMarkers || promptConditions;
   document.getElementById("clearPromptRow").classList.toggle("hidden", !clearMarkers);
   document.getElementById("infoTextRow").classList.toggle("hidden", noInfo);

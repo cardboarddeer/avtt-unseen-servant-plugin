@@ -76,8 +76,8 @@ export type GameLogMessageSettings = {
 };
 
 export type ConditionSettings = {
-  /** promptConditions: AboveVTT shows a checklist of conditions to add and remove. */
-  mode?: "condition" | "customMarker" | "clearMarkers" | "promptConditions";
+  /** promptConditions / promptMarkers: AboveVTT shows a checklist of the conditions, or of the Custom Markers on your marker buttons, to add and remove. */
+  mode?: "condition" | "customMarker" | "clearMarkers" | "promptConditions" | "promptMarkers";
   condition?: string;
   markerColor?: string;
   markerText?: string;

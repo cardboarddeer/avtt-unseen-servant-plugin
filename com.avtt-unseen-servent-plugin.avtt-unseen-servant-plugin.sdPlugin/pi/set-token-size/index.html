@@ -12,7 +12,11 @@
     <option value="2">Large</option>
     <option value="3">Huge</option>
     <option value="4">Gargantuan</option>
+    <option value="increase">Increase One Size</option>
+    <option value="decrease">Decrease One Size</option>
+    <option value="prompt">Ask on Screen</option>
   </select>
+  <p style="font-size:11px;opacity:0.7">Increase / Decrease step each selected token one size (Tiny, Small / Medium, Large, Huge, Gargantuan). Ask on Screen opens a size picker in AboveVTT.</p>
 
   <script>
     let websocket = null;
@@ -41,7 +45,7 @@
         event: "setSettings",
         context: uuid,
         payload: {
-          size: Number(ev.target.value)
+          size: Number.isNaN(Number(ev.target.value)) ? ev.target.value : Number(ev.target.value)
         }
       }));
     });

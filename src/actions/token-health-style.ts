@@ -15,7 +15,8 @@ type TokenHealthVisual =
   | "conditionBloodied50"
   | "hpMeter"
   | "bossMeter"
-  | "none";
+  | "none"
+  | "prompt";
 
 type TokenHealthStyleSettings = {
   visual?: TokenHealthVisual;
@@ -27,7 +28,8 @@ const BUTTON_TITLES: Record<TokenHealthVisual, string> = {
   conditionBloodied50: "Condition\nBloodied 50",
   hpMeter: "HP\nMeter",
   bossMeter: "Boss\nMeter",
-  none: "Health\nNone"
+  none: "Health\nNone",
+  prompt: "Health\nStyle?"
 };
 
 function getVisual(
@@ -40,7 +42,8 @@ function getVisual(
     visual === "conditionBloodied50" ||
     visual === "hpMeter" ||
     visual === "bossMeter" ||
-    visual === "none"
+    visual === "none" ||
+    visual === "prompt"
   ) {
     return visual;
   }

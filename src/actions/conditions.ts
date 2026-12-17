@@ -77,7 +77,8 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
 
     if (settings.mode === "clearMarkers") {
       await sendAVTTCommand({
-        command: AVTT_COMMANDS.CLEAR_MARKERS
+        command: AVTT_COMMANDS.CLEAR_MARKERS,
+        prompt: settings.clearPrompt === true
       });
     } else {
       await sendAVTTCommand({

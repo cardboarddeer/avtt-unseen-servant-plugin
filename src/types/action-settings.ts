@@ -87,6 +87,8 @@ export type ConditionSettings = {
   infoTag?: string;
   /** Ask in AboveVTT for the rounds (Add / Add (Remove with Timer)) each time it adds the condition. */
   promptDuration?: boolean;
+  /** Clear All Markers: pick on screen which conditions and markers to remove. */
+  clearPrompt?: boolean;
   /** Rounds for AboveVTT's condition timer (blank = no timer); with promptDuration, the prompt's starting value. */
   duration?: string;
   /** With a duration: take the condition off when its timer runs out (instead of AboveVTT's red "expired" badge). */

@@ -17,7 +17,8 @@ type TokenStyle =
   | "noConstraint"
   | "definitelyNotAToken"
   | "labelToken"
-  | "inPersonMini";
+  | "inPersonMini"
+  | "prompt";
 
 type TokenStyleSettings = {
   style?: TokenStyle;
@@ -31,7 +32,8 @@ const TOKEN_STYLE_TITLES: Record<TokenStyle, string> = {
   noConstraint: "No\nConstraint",
   definitelyNotAToken: "Not a\nToken",
   labelToken: "Map\nPin",
-  inPersonMini: "TV Table\nMini"
+  inPersonMini: "TV Table\nMini",
+  prompt: "Token\nStyle?"
 };
 
 function getTokenStyle(settings?: TokenStyleSettings): TokenStyle {
@@ -44,7 +46,8 @@ function getTokenStyle(settings?: TokenStyleSettings): TokenStyle {
     style === "noConstraint" ||
     style === "definitelyNotAToken" ||
     style === "labelToken" ||
-    style === "inPersonMini"
+    style === "inPersonMini" ||
+    style === "prompt"
   ) {
     return style;
   }

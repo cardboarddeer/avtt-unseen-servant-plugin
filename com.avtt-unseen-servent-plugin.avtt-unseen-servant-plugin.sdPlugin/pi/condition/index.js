@@ -64,6 +64,7 @@ function updateVisibility() {
   document.getElementById("customMarkerTextRow").classList.toggle("hidden", mode !== "customMarker");
 
   const clearMarkers = mode === "clearMarkers";
+  document.getElementById("clearPromptRow").classList.toggle("hidden", !clearMarkers);
   document.getElementById("infoTextRow").classList.toggle("hidden", clearMarkers);
   document.getElementById("infoTagRow").classList.toggle("hidden", clearMarkers);
   document.getElementById("infoTagCustomRow").classList.toggle("hidden", clearMarkers || getInfoTagChoiceEl().value !== "__custom");
@@ -107,6 +108,7 @@ function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, 
     getInfoTagChoiceEl().value = preset ? tag : "__custom";
     getInfoTagCustomEl().value = preset ? "" : tag;
     getRemoveOnTurnStartEl().checked = settings.removeOnTurnStart === true;
+    document.getElementById("clearPrompt").checked = settings.clearPrompt === true;
     getCountAtEl().value = settings.countAt === "start" ? "start" : "end";
 
     updateVisibility();
@@ -130,7 +132,8 @@ function saveSettings() {
       infoText: getInfoTextEl().value,
       infoTag: currentInfoTag(),
       removeOnTurnStart: getRemoveOnTurnStartEl().checked,
-      countAt: getCountAtEl().value
+      countAt: getCountAtEl().value,
+      clearPrompt: document.getElementById("clearPrompt").checked
     }
   }));
 
@@ -149,3 +152,4 @@ getInfoTagChoiceEl().addEventListener("change", saveSettings);
 getInfoTagCustomEl().addEventListener("input", saveSettings);
 getRemoveOnTurnStartEl().addEventListener("change", saveSettings);
 getCountAtEl().addEventListener("change", saveSettings);
+document.getElementById("clearPrompt").addEventListener("change", saveSettings);

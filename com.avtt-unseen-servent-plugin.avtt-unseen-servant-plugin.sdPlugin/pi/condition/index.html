@@ -168,6 +168,11 @@
     <input id="label" type="text" placeholder="Optional" />
   </div>
 
+  <div id="clearPromptRow" class="field hidden">
+    <label for="clearPrompt">Choose What to Remove</label>
+    <input id="clearPrompt" type="checkbox" />
+  </div>
+
   <div class="field">
     <label for="promptDuration">Ask for Duration</label>
     <input id="promptDuration" type="checkbox" />
@@ -213,6 +218,10 @@
 
   <div class="hint">
     Auto Remove (with a duration): the condition comes off when its timer runs out, instead of staying with AboveVTT's red "expired" badge.
+  </div>
+
+  <div class="hint">
+    Choose What to Remove (Clear All Markers): AboveVTT lists the conditions and markers on the selected tokens, and you tick the ones to take off. Off, the button clears them all.
   </div>
 
   <div class="hint">

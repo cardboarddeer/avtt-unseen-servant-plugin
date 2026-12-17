@@ -3,6 +3,7 @@ import { sendAVTTCommand } from "../lib/avtt-client";
 import { AVTT_COMMANDS } from "../lib/avtt-commands";
 import { ConditionSettings } from "../types/action-settings";
 import { getConditionIconPath } from "../lib/condition-icons";
+import { markerShade, readMarkerButtons } from "../lib/custom-markers";
 
 function getSelectedStatus(settings: ConditionSettings): string {
   if (settings.mode === "clearMarkers") {
@@ -85,11 +86,13 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         prompt: settings.clearPrompt === true
       });
     } else if (settings.mode === "promptConditions") {
-      // AboveVTT shows a checklist of conditions to add and remove; the
-      // button's timer settings fill in its timer for the ones added.
+      // AboveVTT shows a checklist of conditions, and of the Custom Markers
+      // on all your buttons, to add and remove; the button's timer settings
+      // fill in its timer for the ones added.
       await sendAVTTCommand({
         command: AVTT_COMMANDS.TOGGLE_CONDITION,
         mode: "promptConditions",
+        markers: await readMarkerButtons(),
         duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
         removeOnTurnStart: settings.removeOnTurnStart === true,
         countAt: settings.countAt === "start" ? "start" : "end"
@@ -99,7 +102,11 @@ export class ConditionAction extends SingletonAction<ConditionSettings> {
         command: AVTT_COMMANDS.TOGGLE_CONDITION,
         mode: settings.mode || "condition",
         condition: status,
-        markerColor: settings.markerColor || "#ff0000",
+        // Its own shade of the color, so markers sharing a color can both
+        // be on a token (see markerShade).
+        markerColor: settings.mode === "customMarker"
+          ? markerShade(settings.markerColor || "#ff0000", settings.markerText?.trim() || status)
+          : settings.markerColor || "#ff0000",
         markerText: settings.markerText?.trim() || status,
         duration: parseInt(String(settings.duration ?? ""), 10) > 0 ? parseInt(String(settings.duration), 10) : undefined,
         removeOnTurnStart: settings.removeOnTurnStart === true,

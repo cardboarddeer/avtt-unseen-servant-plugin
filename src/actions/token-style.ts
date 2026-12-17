@@ -18,6 +18,7 @@ type TokenStyle =
   | "definitelyNotAToken"
   | "labelToken"
   | "inPersonMini"
+  | "roof"
   | "prompt";
 
 type TokenStyleSettings = {
@@ -33,6 +34,7 @@ const TOKEN_STYLE_TITLES: Record<TokenStyle, string> = {
   definitelyNotAToken: "Not a\nToken",
   labelToken: "Map\nPin",
   inPersonMini: "TV Table\nMini",
+  roof: "Roof",
   prompt: "Token\nStyle?"
 };
 
@@ -47,6 +49,7 @@ function getTokenStyle(settings?: TokenStyleSettings): TokenStyle {
     style === "definitelyNotAToken" ||
     style === "labelToken" ||
     style === "inPersonMini" ||
+    style === "roof" ||
     style === "prompt"
   ) {
     return style;
